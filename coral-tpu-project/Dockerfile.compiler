@@ -1,0 +1,24 @@
+FROM --platform=linux/amd64 ubuntu:20.04
+
+# Prevent interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# We use 'set -e' at the start of the RUN command to ensure any failure stops the build
+RUN set -e; \
+    apt-get update && apt-get install -y \
+    curl \
+    gnupg2 \
+    ca-certificates
+
+# Add the Coral Edge TPU repository
+RUN set -e; \
+    curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add - && \
+    echo "deb https://packages.cloud.google.com/apt coral-edgetpu-stable main" | tee /etc/apt/sources.list.d/coral-edgetpu.list
+
+# Install and CRITICALLY verify the binary
+RUN set -e; \
+    apt-get update && \
+    apt-get install -y edgetpu-compiler && \
+    if [ ! -f /usr/bin/edgetpu_compiler ]; then echo "Installation failed: binary not found"; exit 1; fi
+
+WORKDIR /home/edgetpu

@@ -1,0 +1,5 @@
+git init
+git add .
+git commit -m "feat: add multi-version CI"
+git remote add origin https://github.com/anupamsk1269/MLOps
+git push -u origin main

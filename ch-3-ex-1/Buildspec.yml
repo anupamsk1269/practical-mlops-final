@@ -1,0 +1,17 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.9
+    commands:
+      - pip install -r requirements.txt
+  pre_build:
+    commands:
+      - echo "Running Unit Tests before deployment..."
+      - python -m pytest test_utils.py
+  build:
+    commands:
+      - echo "Build passed. Ready for Elastic Beanstalk."
+artifacts:
+  files:
+    - "**/*"

@@ -1,0 +1,20 @@
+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
+SHA256:Ro8OC6K3ilbsTzrBo0o0FA5JYFbQsSO0LqTUunxrKCU aws-eb
+
+AKIAVNMUMH3JRUSBZBW2  - Access Key for aws
+5tDPAYUZ0YMzl52SY9CsVhUN1P85P2CUsP7JASjQ  - Secret access key for aws
+AKIAVNMUMH3J36JRAEEV  - Access key for AWS from Github
+pVOzWqepwfQF5HCm1asgOmYmk7zZ3Mckru0aCULd - Secret access key for aws from github
+
+repositoryUri: 372362723027.dkr.ecr.us-east-1.amazonaws.com/edge-tpu-service
+aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 372362723027.dkr.ecr.us-east-1.amazonaws.com
+
+# 2. Build and Push
+docker build --platform linux/amd64 -t edge-tpu-service .
+docker tag edge-tpu-service:latest 372362723027.dkr.ecr.us-east-1.amazonaws.com/edge-tpu-service:latest
+docker push 372362723027.dkr.ecr.us-east-1.amazonaws.com/edge-tpu-service:latest
+
+Mac-MLOps-Token:
+
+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
+

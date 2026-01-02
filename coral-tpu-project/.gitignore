@@ -1,0 +1,16 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large Model files (Keep only what you need)
+# If your .tflite is >100MB, you might need Git LFS, 
+# but MobileNet should be fine.
+models/*.tflite
+
+# OS files
+.DS_Store
